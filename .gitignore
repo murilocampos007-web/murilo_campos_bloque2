@@ -1,0 +1,11 @@
+# Entorno virtual: nunca se sube, cada persona crea el suyo con venv
+venv/
+
+# Cachés de Python
+__pycache__/
+*.pyc
+
+# Archivos de configuración de editores/SO
+.vscode/
+.idea/
+.DS_Store
