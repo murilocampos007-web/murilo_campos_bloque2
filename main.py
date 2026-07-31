@@ -2,10 +2,9 @@
 """
 main.py
 
-Punto de entrada del Gestor de Tareas CLI. Este archivo solo se
-encarga de mostrar el menú, pedir datos al usuario y llamar a las
-funciones del paquete app/. La lógica de verdad vive en
-app/modelos.py y app/operaciones.py.
+Esto es lo que se ejecuta cuando corres el programa. Solo muestra el
+menu, pide datos al usuario y llama a las funciones de app/. La logica
+de verdad esta en modelos.py y operaciones.py, aqui no hay nada de eso.
 """
 
 from typing import Any, Dict
@@ -14,13 +13,12 @@ from colorama import init, Fore, Style
 
 from app.operaciones import anadir_tarea, listar_tareas, buscar_tarea
 
-# init(autoreset=True) hace que no tengamos que escribir Style.RESET_ALL
-# después de cada color, Colorama lo resetea solo en cada print.
+# esto evita tener que poner Style.RESET_ALL despues de cada color
 init(autoreset=True)
 
 
 def mostrar_menu() -> None:
-    """Imprime en la terminal las opciones del menú principal."""
+    """Las 4 opciones del menu, nada mas."""
     print(Fore.CYAN + Style.BRIGHT + "\n=== GESTOR DE TAREAS ===")
     print(Fore.CYAN + "1. Añadir tarea")
     print(Fore.CYAN + "2. Ver todas las tareas")
@@ -29,23 +27,17 @@ def mostrar_menu() -> None:
 
 
 def mostrar_tarea(tarea: Dict[str, Any]) -> None:
-    """
-    Imprime una tarea de forma legible, con colores.
-
-    Args:
-        tarea: Diccionario de la tarea a mostrar (con al menos la
-            clave "nombre").
-    """
+    """Imprime una tarea con color: el nombre primero, y debajo lo que tenga de extra."""
     print(Fore.YELLOW + f"- {tarea['nombre']}")
 
-    # Mostramos cualquier dato extra que la tarea tenga, aparte del nombre
+    # todo lo que no sea "nombre" es un dato opcional, lo imprimimos igual
     for clave, valor in tarea.items():
         if clave != "nombre":
             print(Fore.WHITE + f"    {clave}: {valor}")
 
 
 def main() -> None:
-    """Ejecuta el bucle principal del programa (el menú while True)."""
+    """El bucle principal, el while True del menu."""
     tareas: list = []
 
     while True:

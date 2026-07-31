@@ -2,11 +2,9 @@
 """
 modelos.py
 
-Define la estructura de datos de una tarea del gestor.
-
-Una tarea, en este proyecto, es simplemente un diccionario con un
-nombre obligatorio y cualquier cantidad de datos opcionales (por
-ejemplo: prioridad, fecha_limite, etiqueta).
+Aqui defino como es una tarea para todo el proyecto. Una tarea es
+solo un diccionario: el nombre es obligatorio, y todo lo demas
+(prioridad, fecha_limite, etiqueta...) es opcional y se añade con kwargs.
 """
 
 from typing import Any, Dict
@@ -14,16 +12,11 @@ from typing import Any, Dict
 
 def crear_tarea(nombre: str, **kwargs: Any) -> Dict[str, Any]:
     """
-    Crea una tarea nueva en forma de diccionario.
+    Crea el diccionario de una tarea nueva.
 
-    Args:
-        nombre: Nombre o descripción corta de la tarea.
-        **kwargs: Datos extra y opcionales de la tarea (por ejemplo,
-            prioridad="alta", fecha_limite="2026-08-01", etiqueta="casa").
-
-    Returns:
-        Un diccionario con la clave "nombre" y, si se pasaron, las
-        claves adicionales recibidas en kwargs.
+    nombre es lo unico obligatorio. Lo que venga en kwargs
+    (por ejemplo prioridad="alta", fecha_limite="2026-08-01")
+    se mete tal cual dentro del diccionario de la tarea.
     """
     tarea: Dict[str, Any] = {"nombre": nombre}
     tarea.update(kwargs)

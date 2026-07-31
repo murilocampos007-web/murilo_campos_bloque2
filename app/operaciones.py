@@ -2,10 +2,10 @@
 """
 operaciones.py
 
-Funciones para añadir, listar y buscar tareas dentro de la lista de
-tareas del programa. Ninguna de estas funciones depende de variables
-globales: la lista de tareas siempre se recibe como parámetro y se
-devuelve con return, para que sea el main.py quien la guarde.
+Las 3 funciones principales del gestor: anadir, listar y buscar.
+Ojo, ninguna usa variables globales - la lista de tareas siempre entra
+como parametro y sale con return, el main.py es quien la guarda de
+verdad entre una vuelta y otra del menu.
 """
 
 from typing import Any, Dict, List
@@ -17,16 +17,11 @@ def anadir_tarea(
     lista_tareas: List[Dict[str, Any]], nombre: str, **kwargs: Any
 ) -> List[Dict[str, Any]]:
     """
-    Añade una tarea nueva a la lista de tareas.
+    Mete una tarea nueva al final de la lista.
 
-    Args:
-        lista_tareas: Lista actual de tareas, donde se guardará la nueva.
-        nombre: Nombre de la tarea nueva.
-        **kwargs: Datos opcionales de la tarea (prioridad, fecha_limite,
-            etiqueta, etc.), tantos como se quiera pasar.
-
-    Returns:
-        La misma lista de tareas, ya con la tarea nueva añadida al final.
+    nombre es obligatorio, y kwargs es para lo opcional
+    (prioridad, fecha_limite, etiqueta... lo que se quiera pasar).
+    Devuelve la lista ya actualizada.
     """
     tarea_nueva = crear_tarea(nombre, **kwargs)
     lista_tareas.append(tarea_nueva)
@@ -34,15 +29,7 @@ def anadir_tarea(
 
 
 def listar_tareas(lista_tareas: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """
-    Devuelve todas las tareas guardadas hasta el momento.
-
-    Args:
-        lista_tareas: Lista actual de tareas.
-
-    Returns:
-        La lista de tareas, sin ninguna modificación.
-    """
+    """Devuelve la lista de tareas tal cual esta, sin tocar nada."""
     return lista_tareas
 
 
@@ -50,18 +37,10 @@ def buscar_tarea(
     lista_tareas: List[Dict[str, Any]], palabra_clave: str
 ) -> List[Dict[str, Any]]:
     """
-    Busca tareas cuyo nombre contenga la palabra clave indicada.
+    Busca que tareas tienen palabra_clave en el nombre.
 
-    La búsqueda no distingue mayúsculas de minúsculas.
-
-    Args:
-        lista_tareas: Lista actual de tareas.
-        palabra_clave: Palabra o texto a buscar dentro del nombre de
-            cada tarea.
-
-    Returns:
-        Una nueva lista, solo con las tareas cuyo nombre contiene la
-        palabra clave. Si no hay coincidencias, devuelve una lista vacía.
+    No distingue mayusculas de minusculas. Si no encuentra nada,
+    devuelve una lista vacia (no None, para no romper el for de main.py).
     """
     encontradas: List[Dict[str, Any]] = []
 
